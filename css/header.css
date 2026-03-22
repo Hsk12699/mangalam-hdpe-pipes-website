@@ -1,0 +1,306 @@
+/* ==============================================
+  header.css — Navbar & Sticky Bar
+  Gushwork Assignment — Mangalam HDPE Pipes
+  ============================================== */
+
+/* ============================================================
+     PRIMARY NAVBAR
+============================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  height: var(--navbar-h);
+  background: #ffffff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--clr-border);
+  transition:
+    background var(--t-base),
+    border-color var(--t-base);
+}
+
+.navbar__inner {
+  height: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+/* Desktop nav links */
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  margin-left: auto;
+}
+
+.navbar__nav a {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--clr-text-2);
+  transition: color var(--t-fast);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.navbar__nav a:hover {
+  color: var(--clr-primary);
+}
+
+/* Dropdown icon */
+.dropdown-icon {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--t-fast);
+}
+
+/* Hamburger (hidden on desktop) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-xs);
+  margin-left: auto;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--clr-text);
+  border-radius: var(--r-full);
+  transition:
+    transform var(--t-base),
+    opacity var(--t-base),
+    width var(--t-base);
+  transform-origin: center;
+}
+.hamburger.is-active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.is-active span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+.hamburger.is-active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed;
+  top: var(--navbar-h);
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 16px var(--container-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition:
+    opacity var(--t-base),
+    transform var(--t-base);
+  z-index: 850;
+}
+.mobile-menu.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.mobile-menu nav {
+  display: flex;
+  flex-direction: column;
+}
+.mobile-link {
+  font-size: var(--fs-md);
+  font-family: var(--ff-brand);
+  color: var(--clr-text);
+  padding: var(--space-xs) 0;
+  transition:
+    color var(--t-fast),
+    padding-left var(--t-base);
+}
+.mobile-link:hover {
+  color: var(--clr-primary);
+  padding-left: var(--space-sm);
+}
+
+/* ============================================================
+     STICKY BAR
+     Slides in BELOW the navbar on scroll
+============================================================ */
+.sticky-bar {
+  position: fixed;
+  top: var(--navbar-h);
+  left: 0;
+  right: 0;
+  z-index: 890;
+  background: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-100%);
+  opacity: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.sticky-bar.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sticky-bar__inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* ---- Left: product info ---- */
+.sticky-bar__product {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex: 1;
+  min-width: 0;
+}
+
+.sticky-bar__thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--clr-border);
+}
+
+.sticky-bar__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sticky-bar__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sticky-bar__name {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--clr-text);
+}
+
+.sticky-bar__price {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--clr-text);
+}
+
+/* ---- Center: support icon ---- */
+.sticky-bar__support {
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sticky-bar__support-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #2b3990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.sticky-bar__support-icon::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #2b3990;
+}
+
+/* ---- Right: CTA ---- */
+.sticky-bar__actions {
+  flex-shrink: 0;
+}
+
+/* ============================================================
+     PRODUCTS DROPDOWN
+============================================================ */
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  min-width: 220px;
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 500;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity var(--t-base),
+    transform var(--t-base);
+}
+
+.nav-dropdown.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.nav-dropdown a {
+  padding: 10px 14px;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--clr-text-muted);
+  border-radius: var(--r-md);
+  transition:
+    background var(--t-fast),
+    color var(--t-fast);
+}
+
+.nav-dropdown a:hover {
+  background: var(--clr-primary-bg);
+  color: var(--clr-primary);
+}

@@ -1,0 +1,299 @@
+/* ==============================================
+   base.css — Reset, Variables, Typography, Buttons
+   Gushwork Assignment — Mangalam HDPE Pipes
+   ============================================== */
+
+/* ---- CSS Custom Properties ---- */
+:root {
+  /* Brand Colours (light theme) */
+  --clr-bg: #f0ede8; /* warm off-white / parchment */
+  --clr-surface: #ffffff;
+  --clr-surface-2: #f5f3ef;
+  --clr-border: #c7c5c1;
+  --clr-border-2: #ccc8c0;
+
+  --clr-primary: #2b3990; /* deep indigo-blue matching Figma CTA */
+  --clr-primary-h: rgb(23, 32, 112); /* hover */
+  --clr-primary-bg: rgba(7, 7, 8, 0.08);
+
+  --clr-text: #1a1a1a;
+  --clr-text-2: #3a3a3a;
+  --clr-text-muted: #6b6b6b;
+  --clr-text-subtle: #9a9a9a;
+
+  --clr-badge-bg: #fff9e6; /* yellow tint for shipping/returns tags */
+  --clr-badge-bd: #f0d060;
+
+  /* Typography */
+  --ff-brand: "Urbanist", sans-serif;
+  --ff-body: "Inter", sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.25rem;
+  --fs-3xl: 3rem;
+
+  /* Spacing */
+  --space-xs: 0.375rem;
+  --space-sm: 0.625rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 5rem;
+
+  /* Layout */
+  --container-max: 1240px; /* per Figma spec: max 1240px */
+  --container-pad: 100px; /* per Figma spec: 100px padding all sides */
+  --navbar-h: 72px;
+  --sticky-h: 56px;
+
+  /* Radii */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.14);
+  --shadow-inner: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+
+  /* Transitions */
+  --t-fast: 0.16s ease;
+  --t-base: 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+  --t-slow: 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---- Reset ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--clr-text);
+  background-color: #f7f7f7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+/* ============================================================
+     GRAINY TEXTURE BACKGROUND
+     SVG-based grain overlay that tiles across the whole page.
+     No external image required — pure CSS + SVG filter.
+============================================================ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1;
+  background-image: url("assets/images/GrainBg.png");
+  background-repeat: repeat;
+  background-size: 500px 500px;
+  mix-blend-mode: screen;
+}
+
+/* Ensure all content sits above the grain overlay */
+header,
+main,
+footer,
+nav,
+section,
+div {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Typography reset ---- */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--ff-brand);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--clr-text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Accessibility */
+:focus-visible {
+  outline: 2px solid var(--clr-primary);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+::selection {
+  background: var(--clr-primary);
+  color: #fff;
+}
+
+/* ============================================================
+     CONTAINER
+     Max 1240px, 100px padding per spec
+============================================================ */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* ============================================================
+     BUTTONS
+============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  font-family: var(--ff-body);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition:
+    background var(--t-base),
+    color var(--t-base),
+    border-color var(--t-base),
+    transform var(--t-fast),
+    box-shadow var(--t-base);
+  white-space: nowrap;
+  line-height: 1;
+  text-decoration: none;
+}
+.btn:hover {
+  transform: translateY(0);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Primary — deep blue matching Figma */
+.btn--primary {
+  background: var(--clr-primary);
+  color: #fff;
+  border-color: var(--clr-primary);
+}
+.btn--primary:hover {
+  background: var(--clr-primary-h);
+  border-color: var(--clr-primary-h);
+}
+
+/* Outline */
+.btn--outline {
+  background: transparent;
+  color: var(--clr-text);
+  border-color: var(--clr-primary);
+}
+.btn--outline:hover {
+  border-color: var(--clr-primary);
+  color: var(--clr-primary);
+  background: var(--clr-primary-bg);
+}
+
+.product__actions_quote {
+  padding: 16px 24px !important;
+}
+
+.product__actions_specs {
+  padding: 16px 20px !important;
+}
+
+/* Sizes */
+.btn--lg {
+  padding: 16px 24px;
+  font-size: var(--fs-sm);
+}
+.btn--sm {
+  padding: 16px 20px;
+  font-size: var(--fs-xs);
+}
+.btn--full {
+  width: 100%;
+}
+
+/* ============================================================
+     LOGO
+     Matches the Mangalam HDPE Pipes branding in the Figma
+============================================================ */
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-decoration: none;
+  gap: 0;
+}
+.logo-text {
+  font-family: var(--ff-brand);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--clr-text);
+  letter-spacing: -0.01em;
+}
+.logo-sub {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+}
+.logo-pipe {
+  color: var(--clr-border-2);
+  margin-inline: 2px;
+}

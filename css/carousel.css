@@ -1,0 +1,217 @@
+/* ==============================================
+   carousel.css — Product Image Carousel + Zoom
+   Gushwork Assignment — Mangalam HDPE Pipes
+   ============================================== */
+
+/* ============================================================
+     CAROUSEL WRAPPER
+     Houses the main image display + thumbnail strip
+============================================================ */
+.carousel-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ============================================================
+     MAIN IMAGE DISPLAY
+============================================================ */
+.carousel-main {
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: visible; /* needed so zoom panel can exceed bounds */
+  display: flex;
+  align-items: center;
+  background: transparent;
+}
+
+/* Image + zoom lens container — clips the image/lens */
+.carousel-main__img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 3;
+  max-height: 580px;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--clr-surface-2);
+  border: 4px solid #fff;
+  cursor: crosshair;
+}
+
+.carousel-main__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform var(--t-slow);
+  pointer-events: none; /* lens handles mouse events */
+  user-select: none;
+}
+
+/* Fallback shown when image fails to load */
+.img-fallback {
+  display: none; /* shown via JS onerror */
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-sm);
+  color: var(--clr-text-subtle);
+  font-size: var(--fs-sm);
+  background: var(--clr-surface-2);
+}
+.fallback-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+/* ---- Prev / Next arrow buttons ---- */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  transition:
+    background var(--t-fast),
+    border-color var(--t-fast),
+    transform var(--t-fast),
+    box-shadow var(--t-fast);
+}
+.carousel-arrow:hover {
+  background: var(--clr-primary);
+  border-color: var(--clr-primary);
+  color: #fff;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: var(--shadow-lg);
+}
+.carousel-arrow--prev {
+  left: 12px;
+}
+.carousel-arrow--next {
+  right: 12px;
+}
+
+/* ============================================================
+     ZOOM LENS OVERLAY
+     Semi-transparent square that follows the cursor on the image.
+============================================================ */
+.zoom-lens {
+  position: absolute;
+  border: 2px solid rgba(47, 61, 181, 0.7);
+  border-radius: 4px;
+  background: rgba(47, 61, 181, 0.08);
+  pointer-events: none;
+  display: none; /* shown by JS on hover */
+  width: 120px;
+  height: 120px;
+}
+
+/* When hovering the image wrap, show lens */
+.carousel-main__img-wrap:hover .zoom-lens {
+  /* display set by JS */
+}
+
+/* ============================================================
+     ZOOM PREVIEW PANEL
+     Appears to the RIGHT of the main image on hover.
+     Shows a magnified view of the area under the cursor.
+============================================================ */
+.zoom-preview {
+  position: absolute;
+  left: calc(100% + 16px);
+  top: 0;
+  width: 380px;
+  height: 380px;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 3px solid var(--clr-text-muted);
+  box-shadow: var(--shadow-lg);
+  background: var(--clr-surface);
+  display: none; /* shown by JS on hover */
+  z-index: 100;
+  pointer-events: none;
+}
+
+.zoom-preview__inner {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  /* background-image, background-size, background-position set by JS */
+}
+
+/* ============================================================
+     THUMBNAIL STRIP
+     Row of 6 small image thumbnails below the main image.
+============================================================ */
+.carousel-thumbs {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px;
+}
+.carousel-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.thumb {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 2px solid var(--clr-border);
+  cursor: pointer;
+  background: var(--clr-surface-2);
+  transition:
+    border-color var(--t-fast),
+    transform var(--t-fast),
+    box-shadow var(--t-fast);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* No-image fallback style */
+.thumb--no-img {
+  background: var(--clr-surface-2);
+}
+.thumb--no-img img {
+  opacity: 0;
+}
+
+.thumb:hover {
+  border-color: var(--clr-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(47, 61, 181, 0.2);
+}
+
+/* Active / selected thumbnail */
+.thumb--active {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 3px rgba(47, 61, 181, 0.18);
+}

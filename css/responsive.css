@@ -1,0 +1,549 @@
+/* ==============================================
+   responsive.css — Breakpoints: Tablet & Mobile
+   Gushwork Assignment — Mangalam HDPE Pipes
+
+   Breakpoints:
+   - 1600px+  : zoom preview larger
+   - 1200px   : 80px padding
+   - 1080px   : 60px padding, single column
+   - 800px    : 48px padding
+   - 480px    : single column product grid
+   - 360px    : 16px padding
+   - 315px    : 12px padding
+   ============================================== */
+
+/* ============================================================
+     CAROUSEL — thumbs always fixed size + scrollable
+============================================================ */
+.carousel-main {
+  width: 100%;
+}
+.carousel-wrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.carousel-thumbs {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px 0;
+}
+.carousel-thumbs::-webkit-scrollbar {
+  display: none;
+}
+.thumb {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  scroll-snap-align: start;
+}
+
+/* ============================================================
+     1600px+ — zoom preview larger
+============================================================ */
+@media (min-width: 1600px) {
+  .zoom-preview {
+    width: 420px;
+    height: 420px;
+  }
+}
+
+/* ============================================================
+     BELOW 1200px — 80px padding
+============================================================ */
+@media (max-width: 1200px) {
+  :root {
+    --container-pad: 80px;
+  }
+
+  .carousel-main__img-wrap {
+    aspect-ratio: 4 / 3;
+    max-height: unset;
+  }
+}
+
+/* ============================================================
+     BELOW 1080px — 60px padding, single column product grid
+============================================================ */
+@media (max-width: 1080px) {
+  :root {
+    --container-pad: 60px;
+  }
+
+  /* Navbar */
+  .navbar__nav {
+    gap: var(--space-lg);
+  }
+
+  /* Product grid — single column, info first */
+  .product__grid {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-xl);
+    max-width: 100%;
+  }
+
+  .product__info {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Price */
+  .price-value {
+    font-size: var(--fs-md);
+  }
+  .price-card {
+    width: 100%;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* Trust logos */
+  .trusted__logos {
+    gap: var(--space-2xl);
+  }
+
+  /* Sections */
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .portfolio__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Contact CTA */
+  .contact-cta__card {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+  }
+  
+}
+
+/* ============================================================
+     BELOW 800px — 48px padding
+============================================================ */
+@media (max-width: 800px) {
+  :root {
+    --container-pad: 48px;
+    --navbar-h: 60px;
+    --sticky-h: 50px;
+  }
+
+  /* Navbar */
+  .navbar__nav {
+    display: none;
+  }
+  #navCta {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+
+  /* Sticky bar */
+  .sticky-bar__name {
+    font-size: var(--fs-xs);
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    padding-top: calc(var(--navbar-h) + var(--space-md));
+  }
+
+  /* Product grid */
+  .product__grid {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-xl);
+    max-width: 100%;
+  }
+
+  .product__info {
+    width: 100%;
+    min-width: 0;
+  }
+  .price-card {
+    width: 100%;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* Product title & price */
+  .product__title {
+    font-size: var(--fs-2xl);
+    margin-bottom: var(--space-lg);
+  }
+  .price-value {
+    font-size: var(--fs-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  .specs__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .specs__sub {
+    font-size: var(--fs-sm);
+  }
+
+  .features__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .features__sub {
+    font-size: var(--fs-sm);
+  }
+
+  .faq-title {
+    font-size: var(--fs-2xl);
+  }
+
+  .applications__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .applications__sub {
+    font-size: var(--fs-sm);
+  }
+
+  .process__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .process__sub {
+    font-size: var(--fs-sm);
+  }
+
+  .testimonials__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .testimonials__sub {
+    font-size: var(--fs-sm);
+  }
+
+  .portfolio__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .portfolio__sub {
+    font-size: var(--fs-sm);
+  }
+
+  .resources__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .resources__sub {
+    font-size: var(--fs-sm);
+  }
+
+  /* Cert badges */
+  .cert-badges {
+    gap: var(--space-xs);
+  }
+
+  .sticky-bar__actions .btn {
+    display: none;
+  }
+
+  /* Action buttons */
+  .product__actions {
+    flex-direction: column;
+  }
+  .product__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Carousel */
+  .carousel-wrap {
+    min-width: 0;
+  }
+  .carousel-main__img-wrap {
+    aspect-ratio: 4 / 3;
+    max-height: unset;
+    cursor: default;
+  }
+  .zoom-preview {
+    display: none !important;
+  }
+  .zoom-lens {
+    display: none !important;
+  }
+
+  /* Thumb size at 800px */
+  .thumb {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+  }
+
+  .process__header {
+    text-align: left;
+  }
+
+  /* Process — mobile layout */
+  .process__tabs {
+    display: none;
+  }
+  .process__mobile-nav {
+    display: block;
+    padding: var(--space-lg) var(--space-lg) 0;
+  }
+  .process__mobile-footer {
+    display: flex;
+  }
+
+  .process__panel--active {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    width: 100%;
+  }
+
+  .process__panel-left {
+    order: 1;
+    width: 100%;
+  }
+  .process__panel-right {
+    order: 2;
+    display: block !important;
+    width: 100%;
+  }
+
+  .process__img {
+    width: 100%;
+    height: 220px;
+    border-radius: var(--r-xl);
+    display: block;
+    object-fit: cover;
+  }
+
+  .process__img-arrow {
+    display: none !important;
+  }
+
+  /* Process panel grid override */
+  .process__panel {
+    grid-template-columns: 1fr;
+  }
+
+  /* Section grids */
+  .features__grid {
+    grid-template-columns: 1fr;
+  }
+  .portfolio__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Catalogue card */
+  .catalogue-card {
+    flex-direction: column;
+  }
+  .catalogue-card__form {
+    width: 100%;
+    min-width: unset;
+    max-width: 100%;
+  }
+
+  /* Contact CTA */
+  .contact-cta__card {
+    grid-template-columns: 1fr;
+    padding: var(--space-lg);
+  }
+  .contact-cta__title {
+    font-size: var(--fs-2xl);
+  }
+
+  /* Applications */
+  .applications__header {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .applications__controls {
+    align-self: flex-start;
+  }
+
+  /* Footer */
+  .footer__grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .footer__banner {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .footer__tagline {
+    font-size: var(--fs-lg);
+    text-align: center;
+    margin-left: 0;
+  }
+
+  /* Trust logos — hide excess */
+  .trust-logo:nth-child(n + 4) { display: none; }
+  .trust-logo img { height: 24px; }
+  .trusted__logos { gap: var(--space-lg); }
+
+  /* Copyright */
+  .copyright-bar__links {
+    gap: 0;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  /* Resources */
+  .resources__list {
+    align-items: flex-start;
+    width: 100%;
+  }
+  .resource-row {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--space-xs);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--clr-border);
+    width: 100%;
+  }
+  .resource-row__btn {
+    align-self: flex-start;
+  }
+  .resource-row:last-child {
+    border-bottom: none;
+  }
+
+  /* Portfolio CTA */
+  .portfolio__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .portfolio__cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+     BELOW 480px
+============================================================ */
+@media (max-width: 480px) {
+  .product__grid {
+    gap: var(--space-xl);
+  }
+
+  .carousel-main__img-wrap {
+    aspect-ratio: 4 / 3;
+    max-height: unset;
+  }
+
+  .thumb {
+    flex: 0 0 65px;
+    width: 65px;
+    height: 65px;
+  }
+
+  /* Trust logos — show 3, smaller */
+  .trust-logo:nth-child(n + 3) { display: none; }  /* change from n+4 */
+  .trust-logo img { height: 24px; }
+}
+
+/* ============================================================
+     BELOW 360px — 16px padding
+============================================================ */
+@media (max-width: 360px) {
+  :root {
+    --container-pad: 16px;
+  }
+
+  .product__title {
+    font-size: var(--fs-2xl);
+  }
+  .price-value {
+    font-size: var(--fs-md);
+  }
+
+  .carousel-main__img-wrap {
+    aspect-ratio: 4 / 3;
+    max-height: unset;
+  }
+
+  .thumb {
+    flex: 0 0 60px;
+    width: 60px;
+    height: 60px;
+  }
+
+  /* Trust logos — show 2, smaller */
+  .trust-logo:nth-child(n + 3) { display: none; }  /* already there */
+  .trust-logo img { height: 24px; }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+     BELOW 315px — 12px padding
+============================================================ */
+@media (max-width: 315px) {
+  :root {
+    --container-pad: 12px;
+  }
+
+  .carousel-main__img-wrap {
+    aspect-ratio: 4 / 3;
+    max-height: unset;
+  }
+
+  .thumb {
+    flex: 0 0 60px;
+    width: 60px;
+    height: 60px;
+  }
+
+  .carousel-arrow {
+    width: 22px;
+    height: 22px;
+  }
+  .carousel-arrow img {
+    width: 10px;
+    height: 10px;
+  }
+
+  .product__title {
+    font-size: var(--fs-xl);
+  }
+  .price-value {
+    font-size: var(--fs-md);
+  }
+}
+
+/* ============================================================
+     REDUCED MOTION
+============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .sticky-header,
+  body.sticky-active .navbar {
+    transition: none !important;
+  }
+}
