@@ -91,4 +91,4 @@ python -m http.server 5500
 
 ---
 
-Built by **[Your Name]** for the Gushwork Frontend Developer Assignment.
+Built by **Hari S K** for the Gushwork Frontend Developer Assignment.
