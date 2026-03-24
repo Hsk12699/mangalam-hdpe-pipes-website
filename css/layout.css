@@ -339,6 +339,18 @@ Gushwork Assignment — Mangalam HDPE Pipes
   color: #ffffff;
 }
 
+.country-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.country-cell img {
+  width: 20px;
+  height: 14px;
+  object-fit: cover;
+}
+
 /* ============================================================
      FEATURES — Built to Last
 ============================================================ */
